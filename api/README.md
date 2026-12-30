@@ -19,7 +19,7 @@ uvicorn app.main:app --app-dir api --reload --port 8000
 - `NVIDIA_ENABLED=true`: explicit owner enable switch.
 - `NVIDIA_FREE_TIER_CONFIRMED=true`: set only after checking the NVIDIA API Catalog account and selected model endpoint are marked free for this account.
 - `AI_PAID_USAGE_ENABLED=false`: keep false. The API rejects requests if this is true in this starter release.
-- `NVIDIA_MODEL`: optional model override; default is `nvidia/nemotron-3-super-120b-a12b`. Confirm current availability and entitlement in the NVIDIA API Catalog before use.
+- `NVIDIA_MODEL`: optional model override; default is `nvidia/nemotron-3.5-super-vl-120b-a12b`. Confirm current availability and entitlement in the NVIDIA API Catalog before use.
 - `BUDDY_CORS_ORIGINS`: comma-separated exact frontend origins.
 
 The frontend may use `VITE_AI_GATEWAY_URL` and an in-memory gateway access token entered by the workspace owner. Never add `NVIDIA_API_KEY` to any `VITE_*` variable.
