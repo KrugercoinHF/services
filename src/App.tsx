@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Bot, Check, ChevronDown, CircleHelp, Command, Grid2X2, Image, Mail, Plus, Search, Send, ShieldCheck, Sparkles, Workflow, X } from "lucide-react";
+import { ArrowUpRight, Bot, Check, ChevronDown, CircleHelp, Grid2X2, Image, Mail, Plus, Search, ShieldCheck, Sparkles, Workflow, X } from "lucide-react";
 import { templates, type Department, type Template } from "./catalogue";
 
 const departments: { name: Department; icon: typeof Grid2X2 }[] = [
