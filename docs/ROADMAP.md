@@ -10,7 +10,7 @@
 - [x] Responsive dashboard and six department navigation (initial preview UI).
 - [x] Searchable 50-template catalogue.
 - [x] Chat-style guided builder with project brief input.
-- [ ] Draft generation, preview, save and revision history.
+- [x] AI draft-generation and preview wiring (provider credentials/deployment still required); persistent save and revision history pending.
 - [x] Clear Demo / Requires connection capability states (Live remains unavailable until integrations are verified).
 
 ## Phase 2 — Identity and persistence
@@ -20,9 +20,9 @@
 - [ ] User projects, templates, assets and audit events.
 
 ## Phase 3 — AI gateway
-- [ ] Provider adapter interface.
+- [x] NVIDIA NIM chat-completions adapter (starter integration; generic multi-provider abstraction remains pending).
 - [ ] OpenRouter, Groq and Gemini adapters, subject to account eligibility.
-- [ ] Server-side secrets and model allowlist.
+- [x] Server-side NVIDIA secret configuration and configurable model setting (deployment secret setup pending).
 - [ ] Quota enforcement, token metering and cost ceilings.
 - [ ] Safe fallback to draft-only mode when providers are unavailable.
 
