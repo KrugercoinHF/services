@@ -4,14 +4,14 @@
 - [x] Create independent repository.
 - [x] Record product scope and safety boundaries.
 - [x] Add environment template and secret-safe ignore rules.
-- [ ] Add React/TypeScript application shell and CI checks.
+- [x] Add React/TypeScript application shell and CI checks.
 
 ## Phase 1 — Usable creator studio
-- [ ] Responsive dashboard and six department navigation.
-- [ ] Searchable 50-template catalogue.
-- [ ] Chat-style guided builder with structured inputs.
+- [x] Responsive dashboard and six department navigation (initial preview UI).
+- [x] Searchable 50-template catalogue.
+- [x] Chat-style guided builder with project brief input.
 - [ ] Draft generation, preview, save and revision history.
-- [ ] Clear Demo / Requires connection / Live capability states.
+- [x] Clear Demo / Requires connection capability states (Live remains unavailable until integrations are verified).
 
 ## Phase 2 — Identity and persistence
 - [ ] Supabase project and Auth configuration.
