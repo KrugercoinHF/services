@@ -56,3 +56,17 @@ Human approval is required before sending email, publishing content, changing ex
 - Validate all input at the API boundary.
 - Treat model output and imported agent instructions as untrusted data.
 - Log security-relevant events without logging secrets or unnecessary personal data.
+
+
+## NVIDIA NIM provider (starter integration)
+
+The first live-provider adapter is NVIDIA NIM using the OpenAI-compatible chat completions endpoint at `https://integrate.api.nvidia.com/v1/chat/completions`. The React client calls the Buddy FastAPI gateway; the gateway holds `NVIDIA_API_KEY` server-side and forwards only creator draft prompts. The provider model is configurable with `NVIDIA_MODEL`.
+
+Fail-closed switches:
+
+- `NVIDIA_ENABLED=false` by default.
+- `NVIDIA_FREE_TIER_CONFIRMED=false` by default; set true only after the NVIDIA account shows the selected endpoint is free/eligible for that account.
+- `AI_PAID_USAGE_ENABLED=false` by default. The starter API rejects generation if paid mode is enabled; no paid fallback or provider rotation exists.
+- `BUDDY_API_ACCESS_TOKEN` protects the starter gateway. The frontend asks for this token at runtime and keeps it in component memory only. It is not the NVIDIA key.
+
+This is a single-workspace starter gate, not production multi-tenant authentication. Replace the shared gateway token with Supabase Auth/JWT and per-user quotas before public launch. Add durable ledger writes and shared rate limiting before scaling. The NVIDIA API Catalog describes free serverless development endpoints, but availability, limits and model access must be checked against the account and model selected; do not assume a universal or unlimited free allowance.
