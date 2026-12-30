@@ -32,6 +32,10 @@ The first catalogue contains 50 starter templates across workflow apps, image cr
 - Deployment: Cloudflare Pages for the frontend; server-side functions/API for protected operations.
 - CI: GitHub Actions.
 
+## NVIDIA AI integration
+
+The starter includes a FastAPI gateway for NVIDIA NIM chat completions. It keeps NVIDIA credentials on the server, exposes a guarded draft-generation endpoint to the creator builder, and defaults both provider activation and paid usage to off. See [api/README.md](api/README.md) for setup. NVIDIA free endpoint eligibility and limits must be confirmed in the owner's account before enabling the provider.
+
 ## Agent-framework research
 
 The project will evaluate reusable agent/skill patterns from [AGI-Super-Team](https://github.com/aAAaqwq/AGI-Super-Team), an MIT-licensed upstream project. It is an agent/skill toolkit, not a hosted model service and not a source of free API credits. Any copied or vendored upstream files must retain the applicable MIT copyright and license notice and be pinned to a reviewed upstream commit.
