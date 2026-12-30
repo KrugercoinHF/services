@@ -17,14 +17,31 @@ export default function App() {
   const [selected, setSelected] = useState<Template | null>(null);
   const [brief, setBrief] = useState("");
   const [preview, setPreview] = useState(false);
-  const [saved, setSaved] = useState(false);\n  const [gatewayToken, setGatewayToken] = useState("");\n  const [generating, setGenerating] = useState(false);\n  const [generatedOutput, setGeneratedOutput] = useState("");\n  const [generationError, setGenerationError] = useState("");
+  const [saved, setSaved] = useState(false);
+  const [gatewayToken, setGatewayToken] = useState("");
+  const [generating, setGenerating] = useState(false);
+  const [generatedOutput, setGeneratedOutput] = useState("");
+  const [generationError, setGenerationError] = useState("");
 
   const visible = useMemo(() => templates.filter(t =>
     (active === "All creators" || t.department === active) &&
     (t.name.toLowerCase().includes(query.toLowerCase()) || t.description.toLowerCase().includes(query.toLowerCase()))
   ), [active, query]);
 
-  const start = (template: Template) => { setSelected(template); setBrief(""); setPreview(false); setSaved(false); setGeneratedOutput(""); setGenerationError(""); };\n\n  const generateWithNvidia = async () => {\n    if (!selected || !brief.trim() || !gatewayToken.trim()) return;\n    setGenerating(true); setGenerationError(""); setGeneratedOutput("");\n    const gatewayUrl = (import.meta.env.VITE_AI_GATEWAY_URL || "http://localhost:8000").replace(/\\/$/, "");\n    try {\n      const response = await fetch(`${gatewayUrl}/v1/chat/completions`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${gatewayToken}` }, body: JSON.stringify({ template_id: selected.id, template_name: selected.name, brief }) });\n      const data = await response.json();\n      if (!response.ok) throw new Error(data.detail || `Gateway request failed (${response.status})`);\n      setGeneratedOutput(data.output || "The provider returned no text."); setPreview(true);\n    } catch (error) { setGenerationError(error instanceof Error ? error.message : "Could not reach the Buddy AI gateway."); }\n    finally { setGenerating(false); }\n  };
+  const start = (template: Template) => { setSelected(template); setBrief(""); setPreview(false); setSaved(false); setGeneratedOutput(""); setGenerationError(""); };
+
+  const generateWithNvidia = async () => {
+    if (!selected || !brief.trim() || !gatewayToken.trim()) return;
+    setGenerating(true); setGenerationError(""); setGeneratedOutput("");
+    const gatewayUrl = (import.meta.env.VITE_AI_GATEWAY_URL || "http://localhost:8000").replace(/\/$/, "");
+    try {
+      const response = await fetch(`${gatewayUrl}/v1/chat/completions`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${gatewayToken}` }, body: JSON.stringify({ template_id: selected.id, template_name: selected.name, brief }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || `Gateway request failed (${response.status})`);
+      setGeneratedOutput(data.output || "The provider returned no text."); setPreview(true);
+    } catch (error) { setGenerationError(error instanceof Error ? error.message : "Could not reach the Buddy AI gateway."); }
+    finally { setGenerating(false); }
+  };
 
   return <div className="app-shell">
     <aside className="sidebar">
